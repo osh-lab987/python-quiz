@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🐍 파이썬 퀴즈 챌린지</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <button id="sound-toggle" class="icon-btn" title="소리 켜기/끄기">🔊</button>
+
+  <!-- ===================== 홈 화면 ===================== -->
+  <section id="screen-home" class="screen active">
+    <header class="hero">
+      <div class="logo">🐍</div>
+      <h1>파이썬 퀴즈 챌린지</h1>
+      <p class="sub">배운 내용을 퀴즈로 확인해 보자! 콤보를 이어가면 보너스 점수가 팡팡 🎉</p>
+    </header>
+
+    <div class="card name-card">
+      <label for="name-input">👤 내 이름</label>
+      <input id="name-input" type="text" maxlength="12" placeholder="예: 5번 김민수" autocomplete="off" />
+      <label class="check"><input id="shuffle-check" type="checkbox" checked /> 문제·보기 순서 섞기</label>
+    </div>
+
+    <h2 class="section-title">도전할 단원을 골라요</h2>
+    <div id="unit-grid" class="unit-grid"></div>
+
+    <div class="home-footer">
+      <button id="btn-records" class="btn ghost">📊 기록 보기 (선생님용)</button>
+    </div>
+  </section>
+
+  <!-- ===================== 퀴즈 화면 ===================== -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-top">
+      <button id="btn-quit" class="btn ghost small">✕ 그만하기</button>
+      <div class="stat">👤 <b id="player-name"></b></div>
+      <div class="stat">⭐ <b id="score">0</b>점</div>
+      <div class="stat combo" id="combo-box">🔥 <b id="combo">0</b>콤보</div>
+    </div>
+    <div class="progress"><div id="progress-fill"></div></div>
+    <div class="progress-text" id="q-progress-text"></div>
+
+    <div class="card question-card" id="question-card">
+      <div class="tags">
+        <span class="tag" id="q-unit"></span>
+        <span class="tag type" id="q-type"></span>
+      </div>
+      <h2 id="q-text"></h2>
+      <pre id="q-code" class="code"><code></code></pre>
+
+      <div id="choices" class="choices"></div>
+      <div id="short-box" class="short-box">
+        <span class="prompt">&gt;&gt;&gt; 실행 결과:</span>
+        <input id="short-input" type="text" autocomplete="off" spellcheck="false" placeholder="여기에 입력" />
+      </div>
+
+      <div id="hint-box" class="hint-box"></div>
+      <div id="feedback" class="feedback"></div>
+
+      <div class="actions">
+        <button id="btn-hint" class="btn ghost">💡 힌트 (점수 절반)</button>
+        <button id="btn-submit" class="btn primary">확인하기</button>
+        <button id="btn-next" class="btn primary">다음 문제 ➜</button>
+      </div>
+      <p class="kbd-help">⌨️ 숫자키 1~4로 보기 선택, Enter로 확인/다음</p>
+    </div>
+  </section>
+
+  <!-- ===================== 결과 화면 ===================== -->
+  <section id="screen-result" class="screen">
+    <div class="card result-card">
+      <div id="result-stars" class="stars"></div>
+      <h1 id="result-title"></h1>
+      <p id="result-msg" class="sub"></p>
+      <div class="result-stats">
+        <div><span>점수</span><b id="r-score"></b></div>
+        <div><span>맞힌 문제</span><b id="r-correct"></b></div>
+        <div><span>정답률</span><b id="r-rate"></b></div>
+        <div><span>최고 콤보</span><b id="r-combo"></b></div>
+      </div>
+      <div class="actions center">
+        <button id="btn-retry" class="btn primary">🔄 다시 도전</button>
+        <button id="btn-home" class="btn ghost">🏠 처음으로</button>
+      </div>
+    </div>
+
+    <div id="review" class="review"></div>
+  </section>
+
+  <!-- ===================== 기록 화면 ===================== -->
+  <section id="screen-records" class="screen">
+    <div class="card">
+      <h1>📊 퀴즈 기록</h1>
+      <p class="sub">이 컴퓨터(브라우저)에 저장된 기록이에요.</p>
+      <div class="records-tools">
+        <select id="record-filter"></select>
+        <button id="btn-csv" class="btn ghost small">⬇️ 엑셀(CSV) 저장</button>
+        <button id="btn-clear" class="btn danger small">🗑️ 기록 전체 삭제</button>
+        <button id="btn-records-home" class="btn primary small">🏠 처음으로</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>순위</th><th>이름</th><th>단원</th><th>점수</th><th>정답</th><th>최고 콤보</th><th>날짜</th></tr>
+          </thead>
+          <tbody id="record-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
